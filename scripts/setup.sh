@@ -87,9 +87,9 @@ fi
 # ---------- 3. 模型 ----------
 # fetch <Hugging Face 名> <ModelScope 名> <本地目录> [只下载这些文件...]
 fetch() {
-  local hf="$1" ms="$2" dir="$MODELS/$3"; shift 3
+  local hf="$1" ms="$2" name="$3" dir="$MODELS/$3"; shift 3
   if [ -f "$dir/.complete" ]; then return; fi
-  say "下载模型 $3"
+  say "下载模型 $name"
   mkdir -p "$dir"
   if [ "$MIRROR" = hf ]; then
     "$VENV/bin/python" - "$hf" "$dir" "$@" <<'PY'
@@ -99,7 +99,8 @@ repo, dest, files = sys.argv[1], sys.argv[2], sys.argv[3:]
 snapshot_download(repo, local_dir=dest, allow_patterns=files or None)
 PY
   else
-    "$VENV/bin/modelscope" download --model "$ms" "$@" --local_dir "$dir"
+    # 国内直连 ModelScope 更快；设了代理反而可能卡住，所以下载时去掉代理
+    env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY "$VENV/bin/modelscope" download "$ms" "$@" --local-dir "$dir"
   fi
   touch "$dir/.complete"
 }
