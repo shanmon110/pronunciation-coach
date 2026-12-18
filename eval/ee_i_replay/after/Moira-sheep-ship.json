@@ -1,0 +1,177 @@
+{
+  "kind": "feedback",
+  "coach_text": "你讀的 sheep 聽起來像 ship：/iː/ 讀成了 /ɪ/。試把舌頭抬高一點、往前一點，嘴角稍微拉開。聽完兩個示範，再讀一次。",
+  "speech_text": "你讀的 sheep 聽起來像 ship： 長音 e  讀成了  短音 i 。試把舌頭抬高一點、往前一點，嘴角稍微拉開。聽完兩個示範，再讀一次。",
+  "target": "I saw a sheep",
+  "feature": null,
+  "heard": "I saw a ship.",
+  "demo": {
+    "word": "sheep",
+    "contrast": "ship",
+    "sentence": "I saw a sheep"
+  },
+  "diagnosis": {
+    "status": "ok",
+    "text": "I saw a sheep",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "I",
+        "phones": [
+          {
+            "p": "aɪ",
+            "status": "ok",
+            "t": 0.22,
+            "e": 0.24
+          }
+        ]
+      },
+      {
+        "word": "saw",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.42,
+            "e": 0.44
+          },
+          {
+            "p": "ɔː",
+            "status": "ok",
+            "t": 0.52,
+            "e": 0.54
+          }
+        ]
+      },
+      {
+        "word": "a",
+        "phones": [
+          {
+            "p": "ɐ",
+            "status": "ok",
+            "t": 0.7,
+            "e": 0.72
+          }
+        ]
+      },
+      {
+        "word": "sheep",
+        "phones": [
+          {
+            "p": "ʃ",
+            "status": "ok",
+            "t": 0.78,
+            "e": 0.8
+          },
+          {
+            "p": "iː",
+            "status": "issue",
+            "t": 0.9,
+            "e": 0.92
+          },
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 1.08,
+            "e": 1.1
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "ee_i",
+        "priority": "high",
+        "word": "sheep",
+        "word_index": 3,
+        "expected": "iː",
+        "heard": "ɪ",
+        "evidence": 4.4,
+        "score": 8.8,
+        "tip": "試把舌頭抬高一點、往前一點，嘴角稍微拉開。",
+        "transcript_word": "ship"
+      }
+    ],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "saw",
+        "word_index": 1,
+        "expected": "ɔː",
+        "candidates": [
+          {
+            "heard": "ɑː",
+            "gain": 1.2,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          },
+          {
+            "heard": "ɔ",
+            "gain": 1.0,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          },
+          {
+            "heard": "oː",
+            "gain": 0.3,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          }
+        ]
+      },
+      {
+        "word": "sheep",
+        "word_index": 3,
+        "expected": "iː",
+        "candidates": [
+          {
+            "heard": "ɪ",
+            "gain": 4.4,
+            "category": "ee_i",
+            "need": 0.5,
+            "hinted": true,
+            "decision": "pass"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": true,
+      "end": false
+    },
+    "accent_differences_ignored": 0,
+    "seconds": 1.24,
+    "decoded": "aɪ s ɑː l ɐ ʃ ɪ p",
+    "phoneme_error_rate": 0.43
+  },
+  "attempt": 1,
+  "focus": {
+    "category": "ee_i",
+    "priority": "high",
+    "word": "sheep",
+    "word_index": 3,
+    "expected": "iː",
+    "heard": "ɪ",
+    "evidence": 4.4,
+    "score": 8.8,
+    "tip": "試把舌頭抬高一點、往前一點，嘴角稍微拉開。",
+    "transcript_word": "ship"
+  },
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": false,
+  "verdict": "issue",
+  "server_seconds": 3.31
+}

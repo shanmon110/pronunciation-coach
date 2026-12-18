@@ -1,0 +1,184 @@
+{
+  "kind": "feedback",
+  "coach_text": "你讀的 seat 聽起來像 sit：/iː/ 讀成了 /ɪ/。試把舌頭抬高一點、往前一點，嘴角稍微拉開。聽完兩個示範，再讀一次。",
+  "speech_text": "你讀的 seat 聽起來像 sit： 長音 e  讀成了  短音 i 。試把舌頭抬高一點、往前一點，嘴角稍微拉開。聽完兩個示範，再讀一次。",
+  "target": "Please say seat",
+  "feature": null,
+  "heard": "Please say sit.",
+  "demo": {
+    "word": "seat",
+    "contrast": "sit",
+    "sentence": "Please say seat"
+  },
+  "diagnosis": {
+    "status": "ok",
+    "text": "Please say seat",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "Please",
+        "phones": [
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 0.18,
+            "e": 0.2
+          },
+          {
+            "p": "l",
+            "status": "ok",
+            "t": 0.24,
+            "e": 0.26
+          },
+          {
+            "p": "iː",
+            "status": "ok",
+            "t": 0.26,
+            "e": 0.28
+          },
+          {
+            "p": "z",
+            "status": "ok",
+            "t": 0.44,
+            "e": 0.46
+          }
+        ]
+      },
+      {
+        "word": "say",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.62,
+            "e": 0.64
+          },
+          {
+            "p": "eɪ",
+            "status": "ok",
+            "t": 0.72,
+            "e": 0.74
+          }
+        ]
+      },
+      {
+        "word": "seat",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.86,
+            "e": 0.88
+          },
+          {
+            "p": "iː",
+            "status": "issue",
+            "t": 0.96,
+            "e": 0.98
+          },
+          {
+            "p": "t",
+            "status": "ok",
+            "t": 1.12,
+            "e": 1.14
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "ee_i",
+        "priority": "high",
+        "word": "seat",
+        "word_index": 2,
+        "expected": "iː",
+        "heard": "ɪ",
+        "evidence": 3.6,
+        "score": 7.1,
+        "tip": "試把舌頭抬高一點、往前一點，嘴角稍微拉開。",
+        "transcript_word": "sit"
+      }
+    ],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "Please",
+        "word_index": 0,
+        "expected": "p",
+        "candidates": [
+          {
+            "heard": "(漏讀)",
+            "gain": 1.0,
+            "category": "cluster",
+            "need": 2.0,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      },
+      {
+        "word": "seat",
+        "word_index": 2,
+        "expected": "iː",
+        "candidates": [
+          {
+            "heard": "ɪ",
+            "gain": 3.6,
+            "category": "ee_i",
+            "need": 0.5,
+            "hinted": true,
+            "decision": "pass"
+          },
+          {
+            "heard": "eɪ",
+            "gain": 2.1,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "ᵻ",
+            "gain": 1.3,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": false,
+      "end": false
+    },
+    "accent_differences_ignored": 0,
+    "seconds": 1.28,
+    "decoded": "l iː z s eɪ s ɪ t",
+    "phoneme_error_rate": 0.22
+  },
+  "attempt": 1,
+  "focus": {
+    "category": "ee_i",
+    "priority": "high",
+    "word": "seat",
+    "word_index": 2,
+    "expected": "iː",
+    "heard": "ɪ",
+    "evidence": 3.6,
+    "score": 7.1,
+    "tip": "試把舌頭抬高一點、往前一點，嘴角稍微拉開。",
+    "transcript_word": "sit"
+  },
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": false,
+  "verdict": "issue",
+  "server_seconds": 3.32
+}

@@ -1,0 +1,9 @@
+# 运行环境、模型、数据库（由 scripts/setup.sh 生成）
+runtime/
+# 录音和日志不进仓库
+*.wav
+*.log
+*.db
+__pycache__/
+.DS_Store
+.claude/

@@ -1,0 +1,290 @@
+{
+  "model": "powsm",
+  "candidates": "all",
+  "vowels": {
+    "Daniel-seat-seat": "放行",
+    "Daniel-seat-sit": "命中",
+    "Daniel-sheep-sheep": "放行",
+    "Daniel-sheep-ship": "命中",
+    "Daniel-ship-sheep": "命中",
+    "Daniel-ship-ship": "放行",
+    "Daniel-sit-seat": "命中",
+    "Daniel-sit-sit": "放行",
+    "DanielPad-sheep-sheep": "放行",
+    "DanielPad-sheep-ship": "命中",
+    "DanielPad-ship-sheep": "命中",
+    "DanielPad-ship-ship": "放行",
+    "Karen-seat-seat": "旁項誤報",
+    "Karen-seat-sit": "命中",
+    "Karen-sheep-sheep": "放行",
+    "Karen-sheep-ship": "命中",
+    "Karen-ship-sheep": "命中",
+    "Karen-ship-ship": "放行",
+    "Karen-sit-seat": "命中",
+    "Karen-sit-sit": "旁項誤報",
+    "Moira-seat-seat": "放行",
+    "Moira-seat-sit": "命中",
+    "Moira-sheep-sheep": "放行",
+    "Moira-sheep-ship": "命中",
+    "Moira-ship-sheep": "命中",
+    "Moira-ship-ship": "放行",
+    "Moira-sit-seat": "命中",
+    "Moira-sit-sit": "放行",
+    "Rishi-seat-seat": "放行",
+    "Rishi-seat-sit": "命中",
+    "Rishi-sheep-sheep": "放行",
+    "Rishi-sheep-ship": "命中",
+    "Rishi-ship-sheep": "命中",
+    "Rishi-ship-ship": "放行",
+    "Rishi-sit-seat": "命中",
+    "Rishi-sit-sit": "放行",
+    "Samantha-seat-seat": "放行",
+    "Samantha-seat-sit": "命中",
+    "Samantha-sheep-sheep": "放行",
+    "Samantha-sheep-ship": "命中",
+    "Samantha-ship-sheep": "命中",
+    "Samantha-ship-ship": "放行",
+    "Samantha-sit-seat": "命中",
+    "Samantha-sit-sit": "放行"
+  },
+  "evidence": {
+    "Daniel-seat-seat": 0.0,
+    "Daniel-seat-sit": 2.5,
+    "Daniel-sheep-sheep": 0.0,
+    "Daniel-sheep-ship": 6.4,
+    "Daniel-ship-sheep": 7.1,
+    "Daniel-ship-ship": 0.0,
+    "Daniel-sit-seat": 2.4,
+    "Daniel-sit-sit": 0.0,
+    "DanielPad-sheep-sheep": 0.0,
+    "DanielPad-sheep-ship": 6.4,
+    "DanielPad-ship-sheep": 7.1,
+    "DanielPad-ship-ship": 0.0,
+    "Karen-seat-seat": 0.0,
+    "Karen-seat-sit": 4.0,
+    "Karen-sheep-sheep": 0.0,
+    "Karen-sheep-ship": 6.8,
+    "Karen-ship-sheep": 4.6,
+    "Karen-ship-ship": 0.0,
+    "Karen-sit-seat": 4.6,
+    "Karen-sit-sit": 0.0,
+    "Moira-seat-seat": 0.0,
+    "Moira-seat-sit": 3.9,
+    "Moira-sheep-sheep": 0.0,
+    "Moira-sheep-ship": 9.5,
+    "Moira-ship-sheep": 5.5,
+    "Moira-ship-ship": 0.0,
+    "Moira-sit-seat": 2.7,
+    "Moira-sit-sit": 0.0,
+    "Rishi-seat-seat": 0.0,
+    "Rishi-seat-sit": 4.0,
+    "Rishi-sheep-sheep": 0.0,
+    "Rishi-sheep-ship": 4.2,
+    "Rishi-ship-sheep": 3.8,
+    "Rishi-ship-ship": 0.0,
+    "Rishi-sit-seat": 2.7,
+    "Rishi-sit-sit": 0.0,
+    "Samantha-seat-seat": 0.0,
+    "Samantha-seat-sit": 4.9,
+    "Samantha-sheep-sheep": 0.0,
+    "Samantha-sheep-ship": 9.8,
+    "Samantha-ship-sheep": 2.8,
+    "Samantha-ship-ship": 0.0,
+    "Samantha-sit-seat": 3.1,
+    "Samantha-sit-sit": 0.0
+  },
+  "assess_ok": {
+    "a00": {
+      "status": "ok",
+      "per": 0.11,
+      "high": []
+    },
+    "a01": {
+      "status": "ok",
+      "per": 0.04,
+      "high": []
+    },
+    "a02": {
+      "status": "ok",
+      "per": 0.17,
+      "high": []
+    },
+    "a03": {
+      "status": "ok",
+      "per": 0.1,
+      "high": []
+    },
+    "a04": {
+      "status": "ok",
+      "per": 0.0,
+      "high": []
+    },
+    "a05": {
+      "status": "ok",
+      "per": 0.04,
+      "high": []
+    },
+    "a06": {
+      "status": "ok",
+      "per": 0.13,
+      "high": []
+    },
+    "a07": {
+      "status": "ok",
+      "per": 0.27,
+      "high": []
+    },
+    "a08": {
+      "status": "ok",
+      "per": 0.15,
+      "high": []
+    },
+    "a09": {
+      "status": "ok",
+      "per": 0.05,
+      "high": []
+    },
+    "a10": {
+      "status": "ok",
+      "per": 0.12,
+      "high": []
+    },
+    "a11": {
+      "status": "ok",
+      "per": 0.0,
+      "high": []
+    }
+  },
+  "assess_err": {
+    "b00": {
+      "status": "ok",
+      "per": 0.17,
+      "high": [
+        [
+          "night",
+          "n",
+          "l",
+          11.9
+        ]
+      ]
+    },
+    "b01": {
+      "status": "ok",
+      "per": 0.17,
+      "high": [
+        [
+          "road",
+          "ɹ",
+          "l",
+          8.7
+        ],
+        [
+          "right",
+          "ɹ",
+          "l",
+          7.9
+        ]
+      ]
+    },
+    "b05": {
+      "status": "ok",
+      "per": 0.08,
+      "high": [
+        [
+          "tasks",
+          "s",
+          null,
+          5.4
+        ]
+      ]
+    },
+    "b06": {
+      "status": "ok",
+      "per": 0.17,
+      "high": [
+        [
+          "watched",
+          "t",
+          null,
+          6.7
+        ],
+        [
+          "walked",
+          "t",
+          null,
+          4.2
+        ]
+      ]
+    },
+    "b10": {
+      "status": "ok",
+      "per": 0.41,
+      "high": []
+    },
+    "b11": {
+      "status": "ok",
+      "per": 0.06,
+      "high": []
+    }
+  },
+  "linking": {
+    "link_Daniel": {
+      "status": "ok",
+      "unlinked": 0,
+      "links": 5,
+      "high": []
+    },
+    "link_Karen": {
+      "status": "ok",
+      "unlinked": 0,
+      "links": 5,
+      "high": []
+    },
+    "nolink_Daniel": {
+      "status": "ok",
+      "unlinked": 4,
+      "links": 5,
+      "high": []
+    },
+    "nolink_Karen": {
+      "status": "ok",
+      "unlinked": 4,
+      "links": 5,
+      "high": []
+    },
+    "turn_Daniel": {
+      "status": "ok",
+      "unlinked": 0,
+      "links": 4,
+      "high": []
+    },
+    "turn_Karen": {
+      "status": "ok",
+      "unlinked": 0,
+      "links": 4,
+      "high": []
+    }
+  },
+  "seconds_per_clip": 0.1,
+  "summary": {
+    "元音區分度 AUC（不依賴閾值，1 最好，0.5 等於亂猜）": 1.0,
+    "讀錯樣本證據中位數 / 對照樣本證據中位數": "4.2 / 0.0",
+    "元音讀錯 20 條：命中": 20,
+    "證據不足": 0,
+    "漏判": 0,
+    "偏題": 0,
+    "拒判": 0,
+    "元音對照 20 條：放行": 18,
+    "誤報": 2,
+    "對照拒判或不足": 0,
+    "加靜音後結果一致（4 條）": 4,
+    "12 句正確讀法：高優先級誤報數": 0,
+    "12 句正確讀法：拒判": 0,
+    "已知錯誤 6 個詞：找到": 6,
+    "漏掉": 0,
+    "同句其他高優先級提示": 0,
+    "連讀：自然讀法誤判斷開": 0,
+    "連讀：故意斷開被發現（共 8 處）": 8,
+    "每條用時（秒）": 0.1
+  }
+}

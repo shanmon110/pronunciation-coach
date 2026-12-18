@@ -1,0 +1,240 @@
+{
+  "kind": "feedback",
+  "coach_text": "ship 的 /ɪ/ 聽起來像 /iː/。試把舌頭稍微放低、放鬆，嘴角不用拉開。請再讀一次。",
+  "speech_text": "ship 的  短音 i  聽起來像  長音 e 。試把舌頭稍微放低、放鬆，嘴角不用拉開。請再讀一次。",
+  "target": "I saw a ship",
+  "feature": null,
+  "heard": "I saw a ship.",
+  "demo": {
+    "word": "ship",
+    "contrast": null,
+    "sentence": "I saw a ship"
+  },
+  "diagnosis": {
+    "status": "ok",
+    "text": "I saw a ship",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "I",
+        "phones": [
+          {
+            "p": "aɪ",
+            "status": "ok",
+            "t": 0.04,
+            "e": 0.06
+          }
+        ]
+      },
+      {
+        "word": "saw",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.2,
+            "e": 0.22
+          },
+          {
+            "p": "ɔː",
+            "status": "ok",
+            "t": 0.3,
+            "e": 0.32
+          }
+        ]
+      },
+      {
+        "word": "a",
+        "phones": [
+          {
+            "p": "ɐ",
+            "status": "ok",
+            "t": 0.5,
+            "e": 0.52
+          }
+        ]
+      },
+      {
+        "word": "ship",
+        "phones": [
+          {
+            "p": "ʃ",
+            "status": "ok",
+            "t": 0.62,
+            "e": 0.64
+          },
+          {
+            "p": "ɪ",
+            "status": "issue",
+            "t": 0.7,
+            "e": 0.72
+          },
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 0.86,
+            "e": 0.88
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "ee_i",
+        "priority": "high",
+        "word": "ship",
+        "word_index": 3,
+        "expected": "ɪ",
+        "heard": "iː",
+        "evidence": 2.7,
+        "score": 5.4,
+        "tip": "試把舌頭稍微放低、放鬆，嘴角不用拉開。",
+        "transcript_word": null
+      }
+    ],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "saw",
+        "word_index": 1,
+        "expected": "ɔː",
+        "candidates": [
+          {
+            "heard": "z",
+            "gain": 1.9,
+            "category": "other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "ɔ",
+            "gain": 1.5,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          },
+          {
+            "heard": "aʊ",
+            "gain": 1.2,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "(漏讀)",
+            "gain": 0.3,
+            "category": "vowel_missing",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      },
+      {
+        "word": "a",
+        "word_index": 2,
+        "expected": "ɐ",
+        "candidates": [
+          {
+            "heard": "ə",
+            "gain": 5.3,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          },
+          {
+            "heard": "z",
+            "gain": 3.9,
+            "category": "other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "tʃ",
+            "gain": 3.1,
+            "category": "other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "(漏讀)",
+            "gain": 2.6,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          }
+        ]
+      },
+      {
+        "word": "ship",
+        "word_index": 3,
+        "expected": "ɪ",
+        "candidates": [
+          {
+            "heard": "iː",
+            "gain": 2.7,
+            "category": "ee_i",
+            "need": 2.0,
+            "hinted": false,
+            "decision": "pass"
+          },
+          {
+            "heard": "aɪ",
+            "gain": 2.3,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "i",
+            "gain": 0.8,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": false,
+      "end": false
+    },
+    "accent_differences_ignored": 1,
+    "seconds": 0.93,
+    "decoded": "aɪ s z n ə ʃ iː p",
+    "phoneme_error_rate": 0.57
+  },
+  "attempt": 1,
+  "focus": {
+    "category": "ee_i",
+    "priority": "high",
+    "word": "ship",
+    "word_index": 3,
+    "expected": "ɪ",
+    "heard": "iː",
+    "evidence": 2.7,
+    "score": 5.4,
+    "tip": "試把舌頭稍微放低、放鬆，嘴角不用拉開。",
+    "transcript_word": null
+  },
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": false,
+  "verdict": "issue",
+  "server_seconds": 2.66
+}

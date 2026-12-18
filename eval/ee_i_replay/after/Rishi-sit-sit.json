@@ -1,0 +1,125 @@
+{
+  "kind": "feedback",
+  "coach_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "speech_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "target": "Please say sit",
+  "feature": null,
+  "heard": "Please say sit.",
+  "demo": null,
+  "diagnosis": {
+    "status": "ok",
+    "text": "Please say sit",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "Please",
+        "phones": [
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 0.18,
+            "e": 0.2
+          },
+          {
+            "p": "l",
+            "status": "ok",
+            "t": 0.24,
+            "e": 0.26
+          },
+          {
+            "p": "iː",
+            "status": "ok",
+            "t": 0.26,
+            "e": 0.28
+          },
+          {
+            "p": "z",
+            "status": "ok",
+            "t": 0.44,
+            "e": 0.46
+          }
+        ]
+      },
+      {
+        "word": "say",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.62,
+            "e": 0.64
+          },
+          {
+            "p": "eɪ",
+            "status": "ok",
+            "t": 0.72,
+            "e": 0.74
+          }
+        ]
+      },
+      {
+        "word": "sit",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.86,
+            "e": 0.88
+          },
+          {
+            "p": "ɪ",
+            "status": "ok",
+            "t": 0.96,
+            "e": 0.98
+          },
+          {
+            "p": "t",
+            "status": "ok",
+            "t": 1.12,
+            "e": 1.14
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "Please",
+        "word_index": 0,
+        "expected": "p",
+        "candidates": [
+          {
+            "heard": "(漏讀)",
+            "gain": 1.0,
+            "category": "cluster",
+            "need": 2.0,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": false,
+      "end": false
+    },
+    "accent_differences_ignored": 0,
+    "seconds": 1.28,
+    "decoded": "l iː z s eɪ s ɪ t",
+    "phoneme_error_rate": 0.11
+  },
+  "attempt": 1,
+  "focus": null,
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": true,
+  "verdict": "clean",
+  "server_seconds": 3.33
+}

@@ -1,0 +1,155 @@
+{
+  "kind": "feedback",
+  "coach_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "speech_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "target": "Please say seat",
+  "feature": null,
+  "heard": "Please say seat.",
+  "demo": null,
+  "diagnosis": {
+    "status": "ok",
+    "text": "Please say seat",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "Please",
+        "phones": [
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 0.16,
+            "e": 0.18
+          },
+          {
+            "p": "l",
+            "status": "ok",
+            "t": 0.22,
+            "e": 0.24
+          },
+          {
+            "p": "iː",
+            "status": "ok",
+            "t": 0.26,
+            "e": 0.28
+          },
+          {
+            "p": "z",
+            "status": "ok",
+            "t": 0.42,
+            "e": 0.44
+          }
+        ]
+      },
+      {
+        "word": "say",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.48,
+            "e": 0.5
+          },
+          {
+            "p": "eɪ",
+            "status": "ok",
+            "t": 0.56,
+            "e": 0.58
+          }
+        ]
+      },
+      {
+        "word": "seat",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.76,
+            "e": 0.78
+          },
+          {
+            "p": "iː",
+            "status": "ok",
+            "t": 0.86,
+            "e": 0.88
+          },
+          {
+            "p": "t",
+            "status": "ok",
+            "t": 1.08,
+            "e": 1.1
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "say",
+        "word_index": 1,
+        "expected": "s",
+        "candidates": [
+          {
+            "heard": "(漏讀)",
+            "gain": 0.1,
+            "category": "consonant_missing",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      },
+      {
+        "word": "seat",
+        "word_index": 2,
+        "expected": "iː",
+        "candidates": [
+          {
+            "heard": "eɪ",
+            "gain": 0.2,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      },
+      {
+        "word": "seat",
+        "word_index": 2,
+        "expected": "t",
+        "candidates": [
+          {
+            "heard": "d",
+            "gain": 0.3,
+            "category": "consonant_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": false,
+      "end": false
+    },
+    "accent_differences_ignored": 0,
+    "seconds": 1.38,
+    "decoded": "p l iː z eɪ s eɪ d",
+    "phoneme_error_rate": 0.33
+  },
+  "attempt": 1,
+  "focus": null,
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": true,
+  "verdict": "clean",
+  "server_seconds": 3.76
+}

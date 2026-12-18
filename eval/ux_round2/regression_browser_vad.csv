@@ -1,0 +1,45 @@
+case(voice-target-said);expect;verdict;heard;focus;segments;audio_s;server_s;round_trip_ms;mic_start_ms;speech_start_to_send_ms;ok
+Daniel-ship-ship;clean;clean;I saw a ship.;;1;1.96;0.54;879;211;1628;1
+Daniel-ship-sheep;issue;target_issue;I saw a sheep.;ship ɪ>iː;1;1.96;0.72;1098;206;1633;1
+Karen-ship-ship;clean;clean;I saw a ship.;;1;2.05;0.63;949;210;1737;1
+Karen-ship-sheep;issue;target_issue;I saw a sheep.;ship ɪ>iː;1;2.13;0.69;1021;207;1834;1
+Moira-ship-ship;clean;clean;I saw a ship.;;1;2.05;0.6;937;209;1731;1
+Moira-ship-sheep;issue;target_issue;I saw a sheep.;ship ɪ>iː;1;2.05;0.68;1058;208;1735;1
+Rishi-ship-ship;clean;clean;I saw a ship.;;1;1.96;0.65;977;207;1632;1
+Rishi-ship-sheep;issue;target_issue;I saw a sheep.;ship ɪ>iː;1;2.13;0.72;1038;210;1837;1
+Samantha-ship-ship;clean;clean;I saw a ship.;;1;1.96;0.62;991;211;1624;1
+Samantha-ship-sheep;issue;target_issue;I saw a sheep.;ship ɪ>iː;1;2.05;0.72;1066;209;1736;1
+DanielPad-ship-ship;clean;clean;I saw a ship.;;1;1.96;0.62;940;212;1631;1
+DanielPad-ship-sheep;issue;target_issue;I saw a sheep.;ship ɪ>iː;1;2.05;0.68;1034;207;1731;1
+Daniel-sheep-ship;issue;target_issue;I saw a ship.;sheep iː>ɪ;1;1.96;0.69;1011;209;1621;1
+Daniel-sheep-sheep;clean;clean;I saw a sheep.;;1;1.96;0.67;986;208;1636;1
+Karen-sheep-ship;issue;target_issue;I saw a ship.;sheep iː>ɪ;1;2.05;0.74;1073;210;1726;1
+Karen-sheep-sheep;clean;clean;I saw a sheep.;;1;2.05;0.65;1015;209;1739;1
+Moira-sheep-ship;issue;target_issue;I saw a ship.;sheep iː>ɪ;1;2.05;0.68;1013;210;1728;1
+Moira-sheep-sheep;clean;clean;I saw a sheep.;;1;2.05;0.62;1000;209;1724;1
+Rishi-sheep-ship;issue;target_issue;I saw a ship.;sheep iː>ɪ;1;1.96;0.67;1006;207;1627;1
+Rishi-sheep-sheep;clean;clean;I saw a sheep.;;1;2.13;0.66;1047;208;1831;1
+Samantha-sheep-ship;issue;target_issue;I saw a ship.;sheep iː>ɪ;1;1.96;0.74;1078;210;1627;1
+Samantha-sheep-sheep;clean;clean;I saw a sheep.;;1;2.05;0.64;972;209;1732;1
+DanielPad-sheep-ship;issue;target_issue;I saw a ship.;sheep iː>ɪ;1;1.96;0.66;987;210;1624;1
+DanielPad-sheep-sheep;clean;clean;I saw a sheep.;;1;2.05;0.61;953;208;1733;1
+Daniel-sit-sit;clean;clean;Please say sit.;;1;1.96;0.57;897;208;1627;1
+Daniel-sit-seat;issue;issue;Please say seat.;sit ɪ>iː;1;2.05;0.67;997;207;1724;1
+Karen-sit-sit;clean;clean;Please say Sid.;;1;2.05;0.54;871;207;1727;1
+Karen-sit-seat;issue;issue;Please say siege.;sit ɪ>iː;1;2.13;0.61;951;208;1834;1
+Moira-sit-sit;clean;clean;Please say sit.;;1;2.13;0.55;878;208;1832;1
+Moira-sit-seat;issue;issue;Please say seat.;sit ɪ>iː;1;2.22;0.79;1165;207;1934;1
+Rishi-sit-sit;clean;clean;Please say sit.;;1;2.05;0.52;848;222;1737;1
+Rishi-sit-seat;issue;issue;Please say seat.;sit ɪ>iː;1;2.13;0.63;955;209;1833;1
+Samantha-sit-sit;clean;clean;Please say sit.;;1;2.05;0.54;862;210;1732;1
+Samantha-sit-seat;issue;issue;Please say see.;sit ɪ>iː;1;2.13;0.83;1200;206;1835;1
+Daniel-seat-sit;issue;issue;Please say sit.;seat iː>ɪ;1;1.96;0.62;964;210;1627;1
+Daniel-seat-seat;clean;clean;Please say seat.;;1;2.05;0.53;869;208;1737;1
+Karen-seat-sit;issue;issue;Please say Sid.;seat iː>ɪ;1;2.13;0.58;912;209;1828;1
+Karen-seat-seat;clean;clean;Please say siege.;;1;2.22;0.69;1022;208;1941;1
+Moira-seat-sit;issue;issue;Please say sit.;seat iː>ɪ;1;2.13;0.91;1243;206;1834;1
+Moira-seat-seat;clean;clean;Please say seat.;;1;2.22;0.72;1067;208;1935;1
+Rishi-seat-sit;issue;issue;Please say sit.;seat iː>ɪ;1;2.05;0.63;1002;209;1732;1
+Rishi-seat-seat;clean;clean;Please say seat.;;1;2.13;0.55;927;207;1834;1
+Samantha-seat-sit;issue;issue;Please say sit.;seat iː>ɪ;1;1.96;0.63;977;210;1635;1
+Samantha-seat-seat;clean;clean;Please say see.;;1;2.13;0.78;1107;208;1835;1

@@ -1,0 +1,177 @@
+{
+  "kind": "feedback",
+  "coach_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "speech_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "target": "I saw a sheep",
+  "feature": null,
+  "heard": "I saw a sheep.",
+  "demo": null,
+  "diagnosis": {
+    "status": "ok",
+    "text": "I saw a sheep",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "I",
+        "phones": [
+          {
+            "p": "aɪ",
+            "status": "ok",
+            "t": 0.22,
+            "e": 0.24
+          }
+        ]
+      },
+      {
+        "word": "saw",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.42,
+            "e": 0.44
+          },
+          {
+            "p": "ɔː",
+            "status": "minor",
+            "t": 0.54,
+            "e": 0.56
+          }
+        ]
+      },
+      {
+        "word": "a",
+        "phones": [
+          {
+            "p": "ɐ",
+            "status": "ok",
+            "t": 0.7,
+            "e": 0.72
+          }
+        ]
+      },
+      {
+        "word": "sheep",
+        "phones": [
+          {
+            "p": "ʃ",
+            "status": "ok",
+            "t": 0.78,
+            "e": 0.8
+          },
+          {
+            "p": "iː",
+            "status": "ok",
+            "t": 0.9,
+            "e": 0.92
+          },
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 1.12,
+            "e": 1.14
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "vowel_other",
+        "priority": "normal",
+        "word": "saw",
+        "word_index": 1,
+        "expected": "ɔː",
+        "heard": "ɑ",
+        "evidence": 5.1,
+        "score": 5.1,
+        "tip": null,
+        "transcript_word": null
+      }
+    ],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "saw",
+        "word_index": 1,
+        "expected": "ɔː",
+        "candidates": [
+          {
+            "heard": "ɑ",
+            "gain": 5.1,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "pass"
+          },
+          {
+            "heard": "ɔ",
+            "gain": 3.5,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          },
+          {
+            "heard": "oː",
+            "gain": 2.4,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          }
+        ]
+      },
+      {
+        "word": "a",
+        "word_index": 2,
+        "expected": "ɐ",
+        "candidates": [
+          {
+            "heard": "(漏讀)",
+            "gain": 1.7,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          }
+        ]
+      },
+      {
+        "word": "sheep",
+        "word_index": 3,
+        "expected": "p",
+        "candidates": [
+          {
+            "heard": "b",
+            "gain": 3.2,
+            "category": "consonant_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": true,
+      "end": false
+    },
+    "accent_differences_ignored": 0,
+    "seconds": 1.3,
+    "decoded": "aɪ s ɑ l ʃ iː b",
+    "phoneme_error_rate": 0.43
+  },
+  "attempt": 1,
+  "focus": null,
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": true,
+  "verdict": "clean",
+  "server_seconds": 3.61
+}

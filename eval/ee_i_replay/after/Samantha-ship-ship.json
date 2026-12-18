@@ -1,0 +1,141 @@
+{
+  "kind": "feedback",
+  "coach_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "speech_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "target": "I saw a ship",
+  "feature": null,
+  "heard": "I saw a ship.",
+  "demo": null,
+  "diagnosis": {
+    "status": "ok",
+    "text": "I saw a ship",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "I",
+        "phones": [
+          {
+            "p": "aɪ",
+            "status": "ok",
+            "t": 0.24,
+            "e": 0.26
+          }
+        ]
+      },
+      {
+        "word": "saw",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.4,
+            "e": 0.42
+          },
+          {
+            "p": "ɔː",
+            "status": "ok",
+            "t": 0.5,
+            "e": 0.52
+          }
+        ]
+      },
+      {
+        "word": "a",
+        "phones": [
+          {
+            "p": "ɐ",
+            "status": "ok",
+            "t": 0.66,
+            "e": 0.68
+          }
+        ]
+      },
+      {
+        "word": "ship",
+        "phones": [
+          {
+            "p": "ʃ",
+            "status": "ok",
+            "t": 0.76,
+            "e": 0.78
+          },
+          {
+            "p": "ɪ",
+            "status": "ok",
+            "t": 0.86,
+            "e": 0.88
+          },
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 1.06,
+            "e": 1.08
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "saw",
+        "word_index": 1,
+        "expected": "ɔː",
+        "candidates": [
+          {
+            "heard": "ɑː",
+            "gain": 1.0,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          },
+          {
+            "heard": "aʊ",
+            "gain": 0.4,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      },
+      {
+        "word": "a",
+        "word_index": 2,
+        "expected": "ɐ",
+        "candidates": [
+          {
+            "heard": "ə",
+            "gain": 2.5,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": true,
+      "end": false
+    },
+    "accent_differences_ignored": 1,
+    "seconds": 1.22,
+    "decoded": "aɪ s ɑː ð ə ʃ ɪ p",
+    "phoneme_error_rate": 0.43
+  },
+  "attempt": 1,
+  "focus": null,
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": true,
+  "verdict": "clean",
+  "server_seconds": 3.37
+}

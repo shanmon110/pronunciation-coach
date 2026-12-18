@@ -1,0 +1,134 @@
+{
+  "kind": "feedback",
+  "coach_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "speech_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "target": "I saw a ship",
+  "feature": null,
+  "heard": "I saw a ship.",
+  "demo": null,
+  "diagnosis": {
+    "status": "ok",
+    "text": "I saw a ship",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "I",
+        "phones": [
+          {
+            "p": "aɪ",
+            "status": "ok",
+            "t": 0.22,
+            "e": 0.24
+          }
+        ]
+      },
+      {
+        "word": "saw",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.42,
+            "e": 0.44
+          },
+          {
+            "p": "ɔː",
+            "status": "ok",
+            "t": 0.52,
+            "e": 0.54
+          }
+        ]
+      },
+      {
+        "word": "a",
+        "phones": [
+          {
+            "p": "ɐ",
+            "status": "ok",
+            "t": 0.7,
+            "e": 0.72
+          }
+        ]
+      },
+      {
+        "word": "ship",
+        "phones": [
+          {
+            "p": "ʃ",
+            "status": "ok",
+            "t": 0.78,
+            "e": 0.8
+          },
+          {
+            "p": "ɪ",
+            "status": "ok",
+            "t": 0.9,
+            "e": 0.92
+          },
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 1.08,
+            "e": 1.1
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "saw",
+        "word_index": 1,
+        "expected": "ɔː",
+        "candidates": [
+          {
+            "heard": "ɑː",
+            "gain": 1.2,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          },
+          {
+            "heard": "ɔ",
+            "gain": 1.0,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          },
+          {
+            "heard": "oː",
+            "gain": 0.3,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": true,
+      "end": false
+    },
+    "accent_differences_ignored": 0,
+    "seconds": 1.24,
+    "decoded": "aɪ s ɑː l ɐ ʃ ɪ p",
+    "phoneme_error_rate": 0.29
+  },
+  "attempt": 1,
+  "focus": null,
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": true,
+  "verdict": "clean",
+  "server_seconds": 4.01
+}

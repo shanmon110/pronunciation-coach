@@ -1,0 +1,191 @@
+{
+  "kind": "feedback",
+  "coach_text": "你讀的 sit 聽起來像 seat：/ɪ/ 讀成了 /iː/。試把舌頭稍微放低、放鬆，嘴角不用拉開。聽完兩個示範，再讀一次。",
+  "speech_text": "你讀的 sit 聽起來像 seat： 短音 i  讀成了  長音 e 。試把舌頭稍微放低、放鬆，嘴角不用拉開。聽完兩個示範，再讀一次。",
+  "target": "Please say sit",
+  "feature": null,
+  "heard": "Please say seat.",
+  "demo": {
+    "word": "sit",
+    "contrast": "seat",
+    "sentence": "Please say sit"
+  },
+  "diagnosis": {
+    "status": "ok",
+    "text": "Please say sit",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "Please",
+        "phones": [
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 0.16,
+            "e": 0.18
+          },
+          {
+            "p": "l",
+            "status": "ok",
+            "t": 0.22,
+            "e": 0.24
+          },
+          {
+            "p": "iː",
+            "status": "ok",
+            "t": 0.26,
+            "e": 0.28
+          },
+          {
+            "p": "z",
+            "status": "ok",
+            "t": 0.42,
+            "e": 0.44
+          }
+        ]
+      },
+      {
+        "word": "say",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.48,
+            "e": 0.5
+          },
+          {
+            "p": "eɪ",
+            "status": "ok",
+            "t": 0.56,
+            "e": 0.58
+          }
+        ]
+      },
+      {
+        "word": "sit",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.76,
+            "e": 0.78
+          },
+          {
+            "p": "ɪ",
+            "status": "issue",
+            "t": 0.86,
+            "e": 0.88
+          },
+          {
+            "p": "t",
+            "status": "ok",
+            "t": 1.08,
+            "e": 1.1
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "ee_i",
+        "priority": "high",
+        "word": "sit",
+        "word_index": 2,
+        "expected": "ɪ",
+        "heard": "iː",
+        "evidence": 0.9,
+        "score": 1.9,
+        "tip": "試把舌頭稍微放低、放鬆，嘴角不用拉開。",
+        "transcript_word": "seat"
+      }
+    ],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "say",
+        "word_index": 1,
+        "expected": "s",
+        "candidates": [
+          {
+            "heard": "(漏讀)",
+            "gain": 0.1,
+            "category": "consonant_missing",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      },
+      {
+        "word": "sit",
+        "word_index": 2,
+        "expected": "ɪ",
+        "candidates": [
+          {
+            "heard": "eɪ",
+            "gain": 1.1,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "iː",
+            "gain": 0.9,
+            "category": "ee_i",
+            "need": 0.5,
+            "hinted": true,
+            "decision": "pass"
+          }
+        ]
+      },
+      {
+        "word": "sit",
+        "word_index": 2,
+        "expected": "t",
+        "candidates": [
+          {
+            "heard": "d",
+            "gain": 0.3,
+            "category": "consonant_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": false,
+      "end": false
+    },
+    "accent_differences_ignored": 0,
+    "seconds": 1.38,
+    "decoded": "p l iː z eɪ s eɪ d",
+    "phoneme_error_rate": 0.33
+  },
+  "attempt": 1,
+  "focus": {
+    "category": "ee_i",
+    "priority": "high",
+    "word": "sit",
+    "word_index": 2,
+    "expected": "ɪ",
+    "heard": "iː",
+    "evidence": 0.9,
+    "score": 1.9,
+    "tip": "試把舌頭稍微放低、放鬆，嘴角不用拉開。",
+    "transcript_word": "seat"
+  },
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": false,
+  "verdict": "issue",
+  "server_seconds": 3.19
+}

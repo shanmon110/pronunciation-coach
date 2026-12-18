@@ -1,0 +1,151 @@
+{
+  "clips": 20,
+  "二选一：正确答案在前时答对": 19,
+  "二选一：正确答案在后时答对": 20,
+  "两种顺序都答对": 19,
+  "两种顺序答案不一致（受选项顺序影响）": 1,
+  "自己转写时末词正确": 15,
+  "每次调用用时（秒）": 0.07,
+  "rows": [
+    {
+      "clip": "Daniel-seat",
+      "truth": "seat",
+      "choice_truth_first": "seat",
+      "choice_truth_last": "seat",
+      "transcript": "Please say seat."
+    },
+    {
+      "clip": "Daniel-sheep",
+      "truth": "sheep",
+      "choice_truth_first": "sheep",
+      "choice_truth_last": "sheep",
+      "transcript": "I saw a sheep."
+    },
+    {
+      "clip": "Daniel-ship",
+      "truth": "ship",
+      "choice_truth_first": "ship",
+      "choice_truth_last": "ship",
+      "transcript": "I saw a ship."
+    },
+    {
+      "clip": "Daniel-sit",
+      "truth": "sit",
+      "choice_truth_first": "sit",
+      "choice_truth_last": "sit",
+      "transcript": "Please say said."
+    },
+    {
+      "clip": "Karen-seat",
+      "truth": "seat",
+      "choice_truth_first": "seat",
+      "choice_truth_last": "seat",
+      "transcript": "Please say seed."
+    },
+    {
+      "clip": "Karen-sheep",
+      "truth": "sheep",
+      "choice_truth_first": "sheep",
+      "choice_truth_last": "sheep",
+      "transcript": "I saw a sheep."
+    },
+    {
+      "clip": "Karen-ship",
+      "truth": "ship",
+      "choice_truth_first": "ship",
+      "choice_truth_last": "ship",
+      "transcript": "I saw a ship."
+    },
+    {
+      "clip": "Karen-sit",
+      "truth": "sit",
+      "choice_truth_first": "sit",
+      "choice_truth_last": "sit",
+      "transcript": "Please say, Sid."
+    },
+    {
+      "clip": "Moira-seat",
+      "truth": "seat",
+      "choice_truth_first": "seat",
+      "choice_truth_last": "seat",
+      "transcript": "Please say seat."
+    },
+    {
+      "clip": "Moira-sheep",
+      "truth": "sheep",
+      "choice_truth_first": "sheep",
+      "choice_truth_last": "sheep",
+      "transcript": "I saw a sheep."
+    },
+    {
+      "clip": "Moira-ship",
+      "truth": "ship",
+      "choice_truth_first": "ship",
+      "choice_truth_last": "ship",
+      "transcript": "I saw a ship."
+    },
+    {
+      "clip": "Moira-sit",
+      "truth": "sit",
+      "choice_truth_first": "sit",
+      "choice_truth_last": "sit",
+      "transcript": "Please say sit."
+    },
+    {
+      "clip": "Rishi-seat",
+      "truth": "seat",
+      "choice_truth_first": "sit",
+      "choice_truth_last": "seat",
+      "transcript": "Please say seat."
+    },
+    {
+      "clip": "Rishi-sheep",
+      "truth": "sheep",
+      "choice_truth_first": "sheep",
+      "choice_truth_last": "sheep",
+      "transcript": "I saw a sheep."
+    },
+    {
+      "clip": "Rishi-ship",
+      "truth": "ship",
+      "choice_truth_first": "ship",
+      "choice_truth_last": "ship",
+      "transcript": "I saw a ship."
+    },
+    {
+      "clip": "Rishi-sit",
+      "truth": "sit",
+      "choice_truth_first": "sit",
+      "choice_truth_last": "sit",
+      "transcript": "Please say sit."
+    },
+    {
+      "clip": "Samantha-seat",
+      "truth": "seat",
+      "choice_truth_first": "seat",
+      "choice_truth_last": "seat",
+      "transcript": "Please say C."
+    },
+    {
+      "clip": "Samantha-sheep",
+      "truth": "sheep",
+      "choice_truth_first": "sheep",
+      "choice_truth_last": "sheep",
+      "transcript": "I saw a sheep."
+    },
+    {
+      "clip": "Samantha-ship",
+      "truth": "ship",
+      "choice_truth_first": "ship",
+      "choice_truth_last": "ship",
+      "transcript": "I saw a ship."
+    },
+    {
+      "clip": "Samantha-sit",
+      "truth": "sit",
+      "choice_truth_first": "sit",
+      "choice_truth_last": "sit",
+      "transcript": "Please say \"sit\"."
+    }
+  ]
+}

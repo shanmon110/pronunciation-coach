@@ -1,0 +1,10 @@
+# PyTorch 按本机 CUDA 版本由 pip 自动选择；如需指定，可先自行安装再运行 start.sh
+torch>=2.6
+numpy<3
+transformers==5.25.1
+huggingface_hub
+modelscope
+phonemizer==3.6.0
+opencc-python-reimplemented
+fastapi
+uvicorn

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>聽辨課 · 發音教練</title>
+<style>
+  /* 與主頁面同一套視覺語言：系統字體、分組背景、白色卡片、單一強調色 */
+  :root {
+    --bg: #f2f2f7; --card: #ffffff; --label: #000000; --secondary: rgba(60,60,67,.73); --tertiary: rgba(60,60,67,.3);
+    --sep: rgba(60,60,67,.2); --fill: rgba(120,120,128,.12); --tint: #007aff; --tint-bg: rgba(0,122,255,.12);
+    --tint-fill: #0071ec; --tint-text: #005bbf; --on-tint: #ffffff; --tint-fill-hover: #0066d6; --tint-bg-hover: rgba(0,122,255,.18);
+    --red-fill: #c2000f; --red-bg: rgba(255,59,48,.12); --red-text: #c2000f;
+    --green-bg: rgba(52,199,89,.14); --green-text: #1b6e2f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --card: #1c1c1e; --label: #ffffff; --secondary: rgba(235,235,245,.62); --tertiary: rgba(235,235,245,.3);
+      --sep: rgba(84,84,88,.65); --fill: rgba(120,120,128,.24); --tint: #0a84ff; --tint-bg: rgba(10,132,255,.2);
+      --tint-fill: #0974df; --tint-text: #3f9eff; --tint-fill-hover: #2a86e6; --tint-bg-hover: rgba(10,132,255,.28);
+      --red-bg: rgba(255,69,58,.2); --red-text: #ff6961;
+      --green-bg: rgba(48,209,88,.18); --green-text: #4cd964;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--label); -webkit-font-smoothing: antialiased;
+    font: 1.0625rem/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; letter-spacing: -.01em; }
+  nav, main { max-width: 640px; margin: 0 auto; }
+  nav { height: 44px; display: flex; align-items: center; padding: 0 8px; margin-top: env(safe-area-inset-top); }
+  .navback { min-height: 44px; color: var(--tint-text); text-decoration: none; font-size: 1.0625rem; padding: 8px; display: flex; align-items: center; gap: 5px; }
+  .navback::before { content: ""; width: 10px; height: 10px; border-left: 2.5px solid; border-bottom: 2.5px solid; transform: rotate(45deg); border-radius: 1px; margin-left: 3px; }
+  main { padding: 0 16px calc(32px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 2.125rem; line-height: 2.5625rem; font-weight: 700; letter-spacing: -.02em; margin: 2px 0 12px; }
+  h2 { font-size: 1.25rem; line-height: 1.5625rem; font-weight: 600; letter-spacing: -.015em; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--secondary); font-size: 0.9375rem; line-height: 1.25rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+  .step { font-size: 0.8125rem; color: var(--secondary); font-weight: 600; }
+  .quit { background: none; border: 0; color: var(--tint-text); font-size: 1.0625rem; min-height: 44px; padding: 8px 0 8px 12px; }
+  .bar { height: 4px; background: var(--fill); border-radius: 2px; overflow: hidden; margin: 4px 0 18px; }
+  .bar i { display: block; height: 100%; background: var(--tint); border-radius: 2px; }
+  .card { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .en { font-size: 1.5rem; font-weight: 600; line-height: 1.875rem; letter-spacing: -.02em; }
+  .en b { color: var(--tint-text); }
+  button { font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+
+  /* ---- 手感：按下即回饋、進出場用 ease-out、只動 transform 和 opacity ---- */
+  :root { --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-sheet: cubic-bezier(.32, .72, 0, 1); }
+  html { -webkit-tap-highlight-color: transparent; }
+  button, a { touch-action: manipulation; }                                   /* 取消雙擊縮放的等待，輕按立即生效 */
+  button, a.cell, a.navback { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }   /* 長按不選取按鈕文字 */
+  .btn, .quit, .navback, .mini { transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, opacity 140ms ease; }
+  .btn:active:not(:disabled), .mini:active { transform: scale(.97); }
+  .btn.small:active, .quit:active, .navback:active { transform: none; opacity: .5; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover:not(:disabled):not(.primary):not(.opt):not(.rec):not(.small), .mini:hover { background: var(--tint-bg-hover); }
+    .btn.primary:hover { background: var(--tint-fill-hover); }
+    .opt:hover:not(:disabled):not(.sel):not(.right):not(.wrong) { border-color: var(--tertiary); }
+  }
+  .score, .step { font-variant-numeric: tabular-nums; }
+  .btn { display: block; width: 100%; min-height: 50px; padding: 10px 16px; margin-bottom: 10px; border-radius: 14px; border: 0;
+    background: var(--tint-bg); color: var(--tint-text); text-align: center; font-weight: 600; }
+  .btn.primary { background: var(--tint-fill); color: var(--on-tint); }
+  .btn.small { min-height: 44px; background: none; font-weight: 400; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.rec { background: var(--red-bg); color: var(--red-text); }
+  .btn.rec.on { background: var(--red-fill); color: #fff; }
+  .row { display: flex; gap: 10px; }
+  .row .btn { flex: 1; }
+  .opt { text-align: left; font-size: 1.1875rem; background: var(--card); color: var(--label); border: 2px solid transparent; }
+  .opt.sel { border-color: var(--tint); }
+  .btn.small.sel { background: var(--tint-bg); color: var(--tint-text); font-weight: 600; }
+  .row[role=group] .btn.small:not(.sel) { background: var(--card); }
+  ul.list .row { gap: 8px; }
+  ul.list .row .btn.small { background: var(--tint-bg); color: var(--tint-text); padding: 6px 4px; white-space: nowrap; font-size: 0.875rem; border-radius: 22px; margin: 0; }
+  .opt.right { background: var(--green-bg); border-color: var(--green-text); }
+  .opt.wrong { background: var(--red-bg); border-color: var(--red-text); }
+  .tag { display: inline-block; font-size: 0.8125rem; line-height: 1.125rem; padding: 2px 9px; border-radius: 999px; background: var(--fill); color: var(--secondary); margin-bottom: 10px; font-weight: 400; vertical-align: middle; }
+  .fb { padding: 12px 16px; border-radius: 14px; margin-bottom: 12px; font-size: 0.9375rem; line-height: 1.3125rem; }
+  .fb.ok { background: var(--green-bg); color: var(--green-text); }
+  .fb.bad { background: var(--red-bg); color: var(--red-text); }
+  .note { font-size: 0.8125rem; line-height: 1.125rem; color: var(--secondary); padding: 0 16px; margin: -4px 0 14px; }
+  .note strong { color: var(--label); font-weight: 600; margin-right: 4px; }
+  .score { font-size: 2.125rem; font-weight: 700; line-height: 2.5625rem; letter-spacing: -.02em; }
+  .score small { font-size: 0.9375rem; font-weight: 400; color: var(--secondary); letter-spacing: 0; }
+  ul.list { list-style: none; margin: 10px 0 0; padding: 0; }
+  ul.list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: .5px solid var(--sep); font-size: 0.9375rem; line-height: 1.25rem; }
+  ul.list li div { flex: 1; }
+  ul.list .mini { width: 44px; height: 44px; margin: 0; padding: 0; flex: none; border-radius: 50%; border: 0; background: var(--tint-bg); color: var(--tint-text); }
+  .same, .diff { font-weight: 600; white-space: nowrap; display: inline-block; }
+  .same { color: var(--green-text); } .diff { color: var(--red-text); } .unsure { color: var(--secondary); font-weight: 600; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fff; margin-right: 8px; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  :focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .btn:active:not(:disabled), .mini:active { transform: none; opacity: .6; } .dot { animation: none; } }
+  @media (prefers-contrast: more) {
+    :root { --secondary: rgba(60,60,67,.9); --sep: rgba(60,60,67,.5); }
+    .card, .opt { outline: 1px solid var(--sep); }
+  }
+  @media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root { --secondary: rgba(235,235,245,.85); --sep: rgba(235,235,245,.5); } }
+</style>
+</head>
+<body>
+<nav><a class="navback" href="./">首頁</a></nav>
+<main id="app"></main>
+<script>
+/* =====================================================================
+ * 音訊設定：日後換成真人素材，只需改這一段。
+ *   source: 'tts'   → 使用瀏覽器英文合成語音（介面標示「合成語音示範」）
+ *   source: 'files' → 使用 files 內的錄音檔；每句可放多位說話人，
+ *                      聽辨題會輪流使用。某句沒有檔案時自動退回合成語音。
+ * ===================================================================== */
+const AUDIO_CONFIG = {
+  source: 'tts',
+  labels: { tts: '合成語音示範', files: '真人示範' },
+  tts: {
+    // 優先使用這些較自然的系統語音（按名稱開頭比對）；都沒有時，每個英語地區取第一個語音
+    preferVoices: ['Daniel', 'Samantha', 'Karen', 'Moira', 'Google UK English Female', 'Google US English', 'Google UK English Male', 'Microsoft Sonia', 'Microsoft Aria'],
+    preferLangs: ['en-GB', 'en-US', 'en-AU', 'en-IE', 'en'], maxVoices: 4, rates: [0.9, 1.0], slowRate: 0.65
+  },
+  files: {
+    no:    [/* 'audio/no-speaker1.mp3', 'audio/no-speaker2.mp3' */],
+    low:   [],
+    night: [],
+    light: []
+  }
+};
+
+/* =====================================================================
+ * 機器盲聽設定：頁面由練習伺服器提供時才會啟用。
+ * 伺服器只會收到錄音和「這是哪一對」，不會收到原提示句。
+ * 單獨打開這個 HTML 檔（沒有伺服器）時，機器盲聽自動關閉，其餘照常。
+ * ===================================================================== */
+const MACHINE_CONFIG = { healthUrl: 'api/health', judgeUrl: 'api/judge', timeoutMs: 20000 };
+const TIPS = {
+  n: '想說 /n/：舌尖頂住上齒齦，把口腔完全封住，讓聲音從鼻子出來。捏住鼻子時應該發不出這個音。',
+  l: '想說 /l/：舌尖頂住上齒齦，但舌頭兩邊留空，讓氣流從口腔出來。捏住鼻子時聲音不應改變。'
+};
+
+/* ===== 課程內容：每一組課是兩對只差一個音的句子，流程完全相同 ===== */
+const SENTENCES = {
+  no:    { text: "There's no risk.",      html: "There's <b>no</b> risk.",      sound: 'n' },
+  low:   { text: "There's low risk.",     html: "There's <b>low</b> risk.",     sound: 'l' },
+  night: { text: "Switch to night mode.", html: "Switch to <b>night</b> mode.", sound: 'n' },
+  light: { text: "Switch to light mode.", html: "Switch to <b>light</b> mode.", sound: 'l' },
+  ship:  { text: "I saw a ship.",         html: "I saw a <b>ship</b>.",         sound: 'ɪ' },
+  sheep: { text: "I saw a sheep.",        html: "I saw a <b>sheep</b>.",        sound: 'iː' },
+  sit:   { text: "Please say sit.",       html: "Please say <b>sit</b>.",       sound: 'ɪ' },
+  seat:  { text: "Please say seat.",      html: "Please say <b>seat</b>.",      sound: 'iː' }
+};
+const SETS = {
+  n_l: { title: '/n/ 與 /l/', words: 'no・low　night・light', pairs: [['no', 'low'], ['night', 'light']], recordOrder: ['low', 'night', 'no', 'light'],
+         hint: '再聽一次，留意開頭有沒有鼻音。', machine: true,
+         note: '捏住鼻子說 no，聲音會被悶住；說 low 則不受影響。可以用這個方法自己感受兩個音的分別。' },
+  ee_i: { title: '/ɪ/ 與 /iː/', words: 'ship・sheep　sit・seat', pairs: [['ship', 'sheep'], ['sit', 'seat']], recordOrder: ['sheep', 'sit', 'ship', 'seat'],
+          hint: '再聽一次，留意中間的元音是短而放鬆，還是長而嘴角拉開。', machine: false,
+          note: '說 sheep、seat 時嘴角向兩邊拉開，聲音較長；說 ship、sit 時嘴巴放鬆，聲音短。' }
+};
+const SET_ORDER = ['n_l', 'ee_i'];
+const QUERY = new URLSearchParams(location.search);
+let SET_ID = SETS[QUERY.get('set')] ? QUERY.get('set') : 'n_l';
+let SET = SETS[SET_ID], PAIRS = SET.pairs, RECORD_ORDER = SET.recordOrder;
+function useSet(id) { SET_ID = id; SET = SETS[id]; PAIRS = SET.pairs; RECORD_ORDER = SET.recordOrder; }
+const LISTEN_REPEATS = 2;                             // 每句出現次數 → 共 8 題
+const API_RESULT = 'api/lesson/result';
+// 把聽辨或盲聽的結果（只有題數和答對數）記到「我的檔案」；沒有伺服器或沒有匿名編號時略過
+function saveResult(kind, total, correct) {
+  let uid = null; try { uid = localStorage.getItem('pron_uid'); } catch (e) {}
+  if (!/^[a-f0-9]{16,64}$/.test(uid || '') || !total) return;
+  fetch(API_RESULT + '?uid=' + uid, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, pairs: SET_ID, total, correct }) }).catch(() => {});
+}
+const MAX_REC_MS = 8000, MIN_REC_MS = 500;
+
+const pairOf = key => PAIRS.find(p => p.includes(key));
+const partnerOf = key => pairOf(key).find(k => k !== key);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ===== 播放 ===== */
+const audioEl = new Audio();
+let voiceCache = [];
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const all = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+  const rank = v => { const i = AUDIO_CONFIG.tts.preferLangs.findIndex(l => v.lang.replace('_', '-').startsWith(l)); return i < 0 ? 99 : i; };
+  const c = AUDIO_CONFIG.tts;
+  let picked = c.preferVoices.map(n => all.find(v => v.name.startsWith(n))).filter(Boolean);
+  if (!picked.length) {
+    const seen = new Set();
+    picked = all.sort((a, b) => rank(a) - rank(b)).filter(v => !seen.has(v.lang) && seen.add(v.lang));
+  }
+  voiceCache = picked.slice(0, c.maxVoices);
+}
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
+
+function stopAudio() {
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+  audioEl.pause();
+}
+function modelLabel(key) {
+  const useFile = AUDIO_CONFIG.source === 'files' && AUDIO_CONFIG.files[key]?.length;
+  return useFile ? AUDIO_CONFIG.labels.files : AUDIO_CONFIG.labels.tts;
+}
+function playUrl(url, rate) {
+  return new Promise(res => {
+    stopAudio();
+    audioEl.src = url; audioEl.playbackRate = rate || 1;
+    audioEl.onended = () => res({ ok: true });
+    audioEl.onerror = () => res({ ok: false, reason: '音訊檔無法播放' });
+    audioEl.play().catch(e => res({ ok: false, reason: e.name }));
+  });
+}
+function speak(text, variant, slow) {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return res({ ok: false, reason: '此瀏覽器不支援合成語音' });
+    stopAudio();
+    const u = new SpeechSynthesisUtterance(text);
+    const c = AUDIO_CONFIG.tts;
+    if (voiceCache.length) { u.voice = voiceCache[variant % voiceCache.length]; u.lang = u.voice.lang; } else u.lang = 'en-GB';
+    u.rate = slow ? c.slowRate : c.rates[variant % c.rates.length];
+    let done = false; const fin = r => { if (!done) { done = true; res(r); } };
+    u.onstart = () => { started = true; };
+    u.onend = () => fin({ ok: true });
+    u.onerror = e => fin(e.error === 'interrupted' || e.error === 'canceled' ? { ok: true } : { ok: false, reason: '合成語音播放失敗（' + e.error + '）' });
+    let started = false;
+    speechSynthesis.speak(u);
+    setTimeout(() => { if (!done && !started && !speechSynthesis.speaking) fin({ ok: false, reason: '合成語音沒有發出聲音' }); }, 2500);
+  });
+}
+async function playModel(key, variant = 0, slow = false) {
+  const files = AUDIO_CONFIG.source === 'files' ? (AUDIO_CONFIG.files[key] || []) : [];
+  const r = files.length
+    ? await playUrl(files[variant % files.length], slow ? 0.75 : 1)
+    : await speak(SENTENCES[key].text, variant, slow);
+  if (!r.ok && S.audioNote !== r.reason) { S.audioNote = r.reason; render(); }
+  return r;
+}
+
+/* ===== 機器盲聽 ===== */
+const machine = { available: false, info: null };
+fetch(MACHINE_CONFIG.healthUrl).then(r => r.ok ? r.json() : null).then(j => {
+  if (j && j.ok) { machine.available = true; machine.info = j; if (S.screen === 'start') render(); }
+}).catch(() => {});
+
+// 把瀏覽器錄音（webm / mp4）轉成 16 kHz 單聲道 16-bit WAV，伺服器不需要再解碼
+async function blobToWav16k(blob) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+  let decoded;
+  try { decoded = await ctx.decodeAudioData(await blob.arrayBuffer()); } finally { ctx.close(); }
+  const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(decoded.duration * 16000)), 16000);
+  const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
+  const pcm = (await off.startRendering()).getChannelData(0);
+  const view = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); view.setUint32(4, 36 + pcm.length * 2, true); str(8, 'WAVEfmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, 16000, true); view.setUint32(28, 32000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  str(36, 'data'); view.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) { const s = Math.max(-1, Math.min(1, pcm[i])); view.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+  return new Blob([view], { type: 'audio/wav' });
+}
+// 只送出錄音和「哪一對」，不送原提示句
+async function machineJudge(id) {
+  const rec = S.recs[id];
+  rec.machine = { status: 'pending' };
+  try {
+    const wav = await blobToWav16k(rec.blob);
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), MACHINE_CONFIG.timeoutMs);
+    const r = await fetch(MACHINE_CONFIG.judgeUrl + '?pair=' + pairOf(rec.key).join('-'), { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav, signal: ctl.signal });
+    clearTimeout(t);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    rec.machine = await r.json();
+  } catch (e) { rec.machine = { status: 'error', reason: e.name === 'AbortError' ? '逾時' : e.message }; }
+  if (S.screen === 'result') render();
+}
+const machineOn = () => machine.available && SET.machine;      // 機器盲聽目前只支援 /n/–/l/ 這一組
+const machineUsed = () => S.rec.ids.some(id => S.recs[id].machine);
+const machineMismatch = id => { const m = S.recs[id].machine; return !!m && m.status === 'ok' && m.heard !== S.recs[id].key; };
+
+/* ===== 狀態 ===== */
+let recSeq = 0;
+const S = {
+  screen: 'start', mode: 'full',
+  listen: { items: [], i: 0, picked: null, answers: [], round: 1 },
+  recs: {},                 // 錄音 ID → { id, key, blob, url }；只存在記憶體
+  rec: { queue: [], i: 0, ids: [], recording: false, draft: null, note: '', tipSeen: false },
+  blind: { order: [], i: 0, picked: null, answers: {} },
+  round: 1, stream: null, recorder: null, micError: null, audioNote: ''
+};
+
+function resetAll() {
+  stopAudio(); releaseMic();
+  Object.values(S.recs).forEach(r => URL.revokeObjectURL(r.url));
+  if (S.rec.draft) URL.revokeObjectURL(S.rec.draft.url);
+  S.recs = {}; S.round = 1; S.micError = null; S.audioNote = '';
+  S.listen = { items: [], i: 0, picked: null, answers: [], round: 1 };
+  S.rec = { queue: [], i: 0, ids: [], recording: false, draft: null, note: '' };
+  S.blind = { order: [], i: 0, picked: null, answers: {} };
+}
+
+/* ===== 咪高峰 ===== */
+function micSupportError() {
+  if (!window.isSecureContext) return '此頁面不是經 HTTPS 或 localhost 開啟，瀏覽器因此不允許使用咪高峰。請改用 HTTPS 網址開啟。';
+  if (!navigator.mediaDevices?.getUserMedia) return '此瀏覽器不支援網頁咪高峰（getUserMedia）。請改用新版 Safari 或 Chrome。';
+  if (!window.MediaRecorder) return '此瀏覽器不支援網頁錄音（MediaRecorder）。請改用新版 Safari 或 Chrome。';
+  return null;
+}
+function describeMicError(e) {
+  switch (e?.name) {
+    case 'NotAllowedError': case 'SecurityError':
+      return '咪高峰權限被拒絕。請在瀏覽器的網站設定中允許此頁使用咪高峰，然後按「再試一次」。';
+    case 'NotFoundError': case 'OverconstrainedError':
+      return '找不到可用的咪高峰。請檢查裝置是否有咪高峰或耳機是否接好。';
+    case 'NotReadableError': case 'AbortError':
+      return '咪高峰正被其他應用程式佔用，或暫時無法啟動。請關閉其他使用咪高峰的程式後再試。';
+    default: return '無法啟動錄音（' + (e?.name || '未知錯誤') + '）。';
+  }
+}
+async function ensureMic() {
+  const unsupported = micSupportError();
+  if (unsupported) throw { friendly: unsupported };
+  if (S.stream && S.stream.active) return;
+  S.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+}
+function releaseMic() {
+  try { if (S.recorder && S.recorder.state === 'recording') { S.recorder.onstop = null; S.recorder.stop(); } } catch (e) {}
+  S.recorder = null;
+  if (S.stream) { S.stream.getTracks().forEach(t => t.stop()); S.stream = null; }
+  S.rec.recording = false;
+}
+async function startRecording() {
+  S.rec.note = '';
+  try { await ensureMic(); } catch (e) { S.micError = e.friendly || describeMicError(e); render(); return; }
+  S.micError = null; stopAudio();
+  let mr;
+  try { mr = new MediaRecorder(S.stream); } catch (e) { S.micError = describeMicError(e); render(); return; }
+  const chunks = []; const t0 = Date.now();
+  mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => {
+    clearTimeout(timer);
+    S.rec.recording = false; S.recorder = null;
+    const blob = new Blob(chunks, { type: mr.mimeType || (chunks[0] && chunks[0].type) || '' });
+    if (Date.now() - t0 < MIN_REC_MS || !blob.size) S.rec.note = '錄音太短或沒有錄到聲音，這次不算。請再錄一次。';
+    else S.rec.draft = { blob, url: URL.createObjectURL(blob) };
+    render();
+  };
+  const timer = setTimeout(() => { if (mr.state === 'recording') mr.stop(); }, MAX_REC_MS);
+  try { mr.start(); } catch (e) { clearTimeout(timer); releaseMic(); S.micError = describeMicError(e); render(); return; }
+  S.recorder = mr; S.rec.recording = true; render();
+}
+function stopRecording() { if (S.recorder && S.recorder.state === 'recording') S.recorder.stop(); }
+function discardDraft() { if (S.rec.draft) { URL.revokeObjectURL(S.rec.draft.url); S.rec.draft = null; } }
+
+/* ===== 流程 ===== */
+// 一輪聽辨：每句出現 LISTEN_REPEATS 次，題目次序和兩個選項的左右位置都打亂；重練時換一把聲音（如果裝置有）
+function listenItems(pairs, round) {
+  const items = [];
+  pairs.flat().forEach(key => { for (let r = 0; r < LISTEN_REPEATS; r++) items.push({ key, variant: r }); });
+  return shuffle(items).map((it, n) => ({ ...it, variant: it.variant + (n % 2) * 2 + (round - 1), order: shuffle(pairOf(it.key)) }));
+}
+function startLesson(mode) {
+  resetAll(); S.mode = mode;
+  S.listen.items = listenItems(PAIRS, 1);
+  S.screen = 'listen'; render(); playCurrentListen();
+}
+// 答錯的題目按「播放詞 → 所選詞」合併計數
+function wrongGroups() {
+  const m = new Map();
+  S.listen.answers.filter(a => a.picked !== a.key).forEach(a => { const k = a.key + '>' + a.picked; m.set(k, (m.get(k) || 0) + 1); });
+  return [...m].map(([k, n]) => ({ key: k.split('>')[0], picked: k.split('>')[1], n }));
+}
+const wrongPairs = () => PAIRS.filter(p => S.listen.answers.some(a => a.picked !== a.key && p.includes(a.key)));
+function retryListen() {
+  const pairs = wrongPairs(), round = S.listen.round + 1;
+  stopAudio();
+  S.listen = { items: listenItems(pairs, round), i: 0, picked: null, answers: [], round };
+  S.screen = 'listen'; render(); playCurrentListen();
+}
+function playCurrentListen(slow) { const it = S.listen.items[S.listen.i]; return playModel(it.key, it.variant, slow); }
+function nextListen() {
+  S.listen.i++; S.listen.picked = null;
+  if (S.listen.i < S.listen.items.length) { render(); playCurrentListen(); return; }
+  stopAudio();
+  saveResult('listen', S.listen.answers.length, S.listen.answers.filter(a => a.picked === a.key).length);
+  if (S.mode === 'listen' || S.listen.round > 1) { S.screen = 'result'; render(); }
+  else beginRecording(RECORD_ORDER.slice());
+}
+function beginRecording(queue) {
+  discardDraft();
+  S.rec = { queue, i: 0, ids: [], recording: false, draft: null, note: '', tipSeen: S.rec.tipSeen };
+  S.micError = micSupportError();
+  S.screen = 'record'; render();
+}
+function commitRecording() {
+  const id = 'rec-' + (++recSeq);
+  S.recs[id] = { id, key: S.rec.queue[S.rec.i], blob: S.rec.draft.blob, url: S.rec.draft.url };
+  S.rec.ids.push(id); S.rec.draft = null; S.rec.note = ''; S.rec.i++;
+  stopAudio();
+  if (machineOn()) machineJudge(id);   // 背景進行；結果頁才顯示
+  if (S.rec.i < S.rec.queue.length) { render(); return; }
+  releaseMic();
+  S.blind = { order: shuffle(S.rec.ids), i: 0, picked: null, answers: {} };
+  S.screen = 'blind'; render();
+}
+function nextBlind() {
+  const id = S.blind.order[S.blind.i];
+  S.blind.answers[id] = S.blind.picked;
+  S.blind.picked = null; S.blind.i++; stopAudio();
+  if (S.blind.i >= S.blind.order.length) { S.screen = 'result'; saveResult('shadow', S.rec.ids.length, S.rec.ids.length - mismatchedIds().length); }
+  render();
+}
+function mismatchedIds() { return S.rec.ids.filter(id => S.blind.answers[id] && S.blind.answers[id] !== S.recs[id].key); }
+function retryKeys() {
+  const keys = new Set();
+  // 自己聽成另一句，或機器（有把握地）聽成另一句，都列入重練
+  S.rec.ids.filter(id => mismatchedIds().includes(id) || machineMismatch(id))
+    .forEach(id => { const k = S.recs[id].key; keys.add(k); keys.add(partnerOf(k)); });
+  return RECORD_ORDER.filter(k => keys.has(k));
+}
+
+/* ===== 畫面 ===== */
+const app = document.getElementById('app');
+const header = (label, i, n) => `
+  <div class="top"><span class="step">${label}　${i} / ${n}</span><button class="quit" data-a="quit">離開</button></div>
+  <div class="bar"><i style="width:${Math.round((i - 1) / n * 100)}%"></i></div>`;
+const audioNote = () => S.audioNote ? `<div class="fb bad">示範音訊未能播放：${S.audioNote}。請檢查裝置是否靜音，或換一個瀏覽器。</div>` : '';
+const privacyText = () => machineOn()
+  ? '錄音會傳送到本練習的伺服器作機器盲聽，判斷後即丟棄，伺服器不會保存；本頁的錄音在關閉或重新整理後清除。'
+  : '錄音只在這次練習中使用，保存在本頁記憶體內，不會上傳；關閉或重新整理頁面即清除。';
+function machineLine(id) {
+  const r = S.recs[id], m = r.machine;
+  if (!m) return '';
+  if (m.status === 'pending') return '<br>機器聽成：<span class="muted">判斷中…</span>';
+  if (m.status === 'ok') { const ok = m.heard === r.key; return `<br>機器聽成：${SENTENCES[m.heard].html}　<span class="${ok ? 'same' : 'diff'}">${ok ? '一致' : '不一致'}</span>`; }
+  if (m.status === 'uncertain') return '<br>機器聽成：<span class="unsure">不確定，兩句都像</span>';
+  if (m.status === 'unclear') return '<br>機器聽成：<span class="unsure">聽不清，不像這兩句中的任何一句</span>';
+  if (m.status === 'no_speech') return '<br>機器聽成：<span class="unsure">沒有聽到清楚的聲音</span>';
+  return `<br>機器聽成：<span class="unsure">判斷失敗（${m.reason || '未知原因'}）</span>`;
+}
+function machineSummary() {
+  if (!machineUsed()) return '';
+  const ms = S.rec.ids.map(id => S.recs[id].machine).filter(Boolean);
+  if (ms.some(m => m.status === 'pending')) return `<div class="card"><h2>機器盲聽</h2><p class="muted" style="margin:0">機器判斷中…</p></div>`;
+  const same = S.rec.ids.filter(id => { const m = S.recs[id].machine; return m && m.status === 'ok' && m.heard === S.recs[id].key; }).length;
+  const unsure = ms.filter(m => m.status !== 'ok').length;
+  const tips = S.rec.ids.filter(machineMismatch).map(id => { const k = S.recs[id].key; return `<p style="margin:10px 0 0"><b>${SENTENCES[k].text}</b><br>${TIPS[SENTENCES[k].sound]}</p>`; }).join('');
+  return `
+    <div class="card">
+      <h2>機器盲聽 <span class="tag" style="margin:0 0 0 4px">未經驗證</span></h2>
+      <div class="score">${same} / ${ms.length} <small>句與原提示一致</small></div>
+      ${unsure ? `<p class="muted" style="margin:6px 0 0">另有 ${unsure} 句機器無法判斷，不算一致也不算不一致。</p>` : ''}
+      ${tips}
+      <p class="muted" style="margin:10px 0 0">機器只知道每段錄音是哪一對的其中一句，不知道原提示。這個模型尚未用香港口音的錄音驗證，結果只供參考，不代表別人是否聽得懂。</p>
+    </div>`;
+}
+const optionsHtml = (pair, cls) => pair.map(k => `<button class="btn opt ${cls(k)}" data-a="pick" data-k="${k}">${SENTENCES[k].html}</button>`).join('');
+
+const screens = {
+  start() {
+    const mic = micSupportError(), listenFirst = QUERY.get('mode') === 'listen';
+    const full = `<button class="btn ${listenFirst ? '' : 'primary'}" data-a="start-full">開始完整練習</button>`;
+    const only = `<button class="btn ${listenFirst ? 'primary' : ''}" data-a="start-listen">只做聽辨 · 不用咪高峰</button>`;
+    return `
+      <h1>聽辨課<br>${SET.title}</h1>
+      <div class="row" role="group" aria-label="選擇一組">${SET_ORDER.map(id => `<button class="btn small ${id === SET_ID ? 'sel' : ''}" data-a="set" data-id="${id}" aria-pressed="${id === SET_ID}">${SETS[id].words.replace('　', '<br>')}</button>`).join('')}</div>
+      <p>先聽別人說，再聽自己說。只做聽辨約 2 分鐘，完整練習約 4 分鐘。</p>
+      <div class="card">
+        <p><strong>只做聽辨</strong>：8 題，不用出聲，也不會請求咪高峰，適合在車上或不方便說話時。</p>
+        <p style="margin:0"><strong>完整練習</strong>：聽辨 8 題 → 跟讀並錄音 4 句 → 打亂次序盲聽自己的錄音。</p>
+      </div>
+      ${listenFirst ? only + full : full + only}
+      ${mic ? `<div class="fb bad">目前無法錄音：${mic}你仍然可以完成聽辨部分。</div>` : ''}
+      <p class="muted">示範句目前是${AUDIO_CONFIG.labels.tts}，並非真人錄音。<br>${privacyText()}</p>`;
+  },
+
+  listen() {
+    const L = S.listen, it = L.items[L.i], pair = it.order, done = L.picked !== null;
+    const right = L.picked === it.key;
+    const fb = !done ? '' : right
+      ? `<div class="fb ok">✓ 是 <b>${it.key}</b>。</div>`
+      : `<div class="fb bad">這句是 <b>${it.key}</b>，你選了 ${L.picked}。${SET.hint}</div>`;
+    return header(L.round > 1 ? '重練・聽辨' : '聽辨', L.i + 1, L.items.length) + `
+      <h2>你聽到的是哪一句？</h2>
+      <span class="tag">${modelLabel(it.key)}</span>
+      ${audioNote()}
+      <button class="btn" data-a="replay">▶ ${done ? '重聽' : '再播一次'}</button>
+      ${optionsHtml(pair, k => !done ? '' : k === it.key ? 'right' : k === L.picked ? 'wrong' : '').replaceAll('data-a="pick"', done ? 'disabled' : 'data-a="pick"')}
+      ${fb}
+      ${done ? `<button class="btn small" data-a="replay-slow">▶ 慢速重聽</button>
+                <button class="btn primary" data-a="next-listen">${L.i + 1 < L.items.length ? '下一題' : (S.mode === 'listen' || L.round > 1 ? '查看結果' : '下一步：跟讀與錄音')}</button>` : ''}`;
+  },
+
+  record() {
+    const R = S.rec, key = R.queue[R.i];
+    const retry = S.round > 1;
+    let controls;
+    if (S.micError) {
+      controls = `<div class="fb bad">${S.micError}</div>
+        <button class="btn" data-a="rec-start">再試一次</button>
+        <button class="btn primary" data-a="skip-rec">略過錄音，查看聽辨結果</button>`;
+    } else if (R.recording) {
+      controls = `<button class="btn rec on" data-a="rec-stop"><span class="dot"></span>錄音中…說完後按此停止</button>`;
+    } else if (R.draft) {
+      controls = `<div class="row"><button class="btn" data-a="draft-play">▶ 試聽</button><button class="btn" data-a="rec-redo">重錄</button></div>
+        <button class="btn primary" data-a="rec-commit">${R.i + 1 < R.queue.length ? '用這段，下一句' : '用這段，開始盲聽'}</button>`;
+    } else {
+      controls = `${R.note ? `<div class="fb bad">${R.note}</div>` : ''}<button class="btn rec" data-a="rec-start">● 開始錄音</button>`;
+    }
+    return header(retry ? '重練・跟讀與錄音' : '跟讀與錄音', R.i + 1, R.queue.length) + `
+      <h2>請說這一句</h2>
+      <div class="card"><div class="en">${SENTENCES[key].html}</div></div>
+      <span class="tag">${modelLabel(key)}</span>
+      ${audioNote()}
+      <div class="row"><button class="btn small" data-a="model">▶ 播放示範</button><button class="btn small" data-a="model-slow">▶ 慢速</button></div>
+      ${controls}
+      ${R.i === 0 ? `<div class="note"><strong>小提示</strong>${SET.note}</div>` : ''}
+      ${retry && R.i === 0 ? `<p class="muted">重練會連同對立句一起再錄，這樣盲聽時才有得比較。</p>` : ''}
+      <p class="muted">${privacyText()}每段最長 ${MAX_REC_MS / 1000} 秒。</p>`;
+  },
+
+  blind() {
+    const B = S.blind, id = B.order[B.i], pair = pairOf(S.recs[id].key);
+    return header(S.round > 1 ? '重練・盲聽' : '盲聽', B.i + 1, B.order.length) + `
+      <h2>現在換你當聽者</h2>
+      <p>這是你剛才其中一段錄音，次序已打亂。你聽到的是哪一句？</p>
+      <button class="btn" data-a="blind-play">▶ 播放錄音</button>
+      ${optionsHtml(pair, k => k === B.picked ? 'sel' : '')}
+      <button class="btn primary" data-a="next-blind" ${B.picked ? '' : 'disabled'}>${B.i + 1 < B.order.length ? '確定，下一題' : '確定，查看結果'}</button>
+      <p class="muted">全部作答後才會顯示原本的提示句。</p>`;
+  },
+
+  result() {
+    const L = S.listen, total = L.answers.length;
+    const correct = L.answers.filter(a => a.picked === a.key).length;
+    const groups = wrongGroups(), pairs = wrongPairs();
+    const hasSelf = S.rec.ids.length > 0 && Object.keys(S.blind.answers).length === S.rec.ids.length;
+    let self = '';
+    if (hasSelf) {
+      const same = S.rec.ids.length - mismatchedIds().length;
+      const rk = retryKeys();
+      self = `
+        <div class="card">
+          <h2>跟讀後盲聽自己${S.round > 1 ? '（重練回合）' : ''}</h2>
+          <div class="score">${same} / ${S.rec.ids.length} <small>句與原提示一致</small></div>
+          <ul class="list">${S.rec.ids.map(id => { const r = S.recs[id], a = S.blind.answers[id], ok = a === r.key; return `
+            <li><button class="mini" data-a="rec-play" data-id="${id}" aria-label="播放這段錄音">▶</button>
+              <div>原提示：${SENTENCES[r.key].html}<br>你聽成：${SENTENCES[a].html}　<span class="${ok ? 'same' : 'diff'}">${ok ? '✓ 一致' : '✕ 不一致'}</span>${machineLine(id)}</div></li>`; }).join('')}
+          </ul>
+        </div>
+        <div class="note"><strong>這是你自己的聽辨判斷。</strong>它只表示你盲聽自己錄音時選了哪一句，不代表你的發音是否正確，也不代表別人是否聽得懂。</div>
+        ${machineSummary()}
+        ${rk.length ? `<button class="btn" data-a="retry">重錄不一致的句子（連同對立句共 ${rk.length} 句）</button>` : ''}`;
+    } else if (S.mode === 'full' && L.round === 1 && !S.rec.ids.length) {
+      self = `<div class="card"><h2>跟讀</h2><p style="margin:0">這次沒有完成錄音，所以沒有盲聽結果。${S.micError ? '<br><span class="muted">' + S.micError + '</span>' : ''}</p></div>`;
+    }
+    // 下一步：有錯 → 只重練錯的那幾組；全對 → 下一組課
+    const nextId = SET_ORDER[(SET_ORDER.indexOf(SET_ID) + 1) % SET_ORDER.length];
+    const shadowKeys = RECORD_ORDER.filter(k => pairs.some(p => p.includes(k)));
+    const next = groups.length
+      ? `<button class="btn primary" data-a="retry-listen">重練 ${pairs.length} 組易混詞</button>
+         ${hasSelf ? '' : `<button class="btn" data-a="shadow-wrong">跟讀這 ${shadowKeys.length} 句（需要咪高峰）</button>`}`
+      : `<div class="fb ok">✓ 這一輪全部聽對了。</div>
+         <button class="btn primary" data-a="next-set">下一組：${SETS[nextId].words}</button>
+         ${hasSelf ? '' : `<button class="btn" data-a="shadow-all">跟讀這一組的 ${RECORD_ORDER.length} 句（需要咪高峰）</button>`}`;
+    return `
+      <h1>${L.round > 1 ? '重練結果' : '練習結果'}</h1>
+      <div class="card">
+        <h2>聽辨　${SET.title}</h2>
+        <div class="score">${correct} / ${total} <small>題答對</small></div>
+        <span class="tag" style="margin:8px 0 0">${AUDIO_CONFIG.source === 'files' ? AUDIO_CONFIG.labels.files : AUDIO_CONFIG.labels.tts}</span>
+        ${groups.length ? `<h3 style="margin:14px 0 0;font-size:1rem">聽錯的地方</h3><ul class="list">${groups.map(g => `
+          <li><div><b>${g.key} → ${g.picked}</b>　× ${g.n}<br><span class="muted">播放的是</span> ${SENTENCES[g.key].html}<span class="muted">，你選了 ${g.picked}</span>
+            <div class="row" style="margin-top:8px"><button class="btn small" data-a="hear" data-k="${g.key}">▶ 聽 ${g.key}</button><button class="btn small" data-a="hear" data-k="${g.picked}">▶ 聽 ${g.picked}</button><button class="btn small" data-a="hear-slow" data-k="${g.key}">▶ 慢速</button></div></div></li>`).join('')}</ul>` : ''}
+      </div>
+      ${audioNote()}
+      ${next}
+      ${self}
+      <p class="muted">聽辨結果只代表你聽不聽得出分別，不代表你讀得準不準，所以不計入朗讀記錄。</p>
+      <button class="btn" data-a="home">返回課程開始頁</button>`;
+  }
+};
+/* 換到另一個畫面（或下一題）時，整個畫面淡入上移一次；同一畫面內的重繪（例如選了一個選項）不動。 */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let shown = '';
+function render() {
+  app.innerHTML = screens[S.screen]();
+  const key = S.screen + ':' + (app.querySelector('.step')?.textContent || '');
+  if (key === shown) return;
+  shown = key;
+  app.getAnimations().forEach(a => a.cancel());
+  app.animate([calm.matches ? { opacity: 0 } : { opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 220, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+}
+
+/* ===== 事件 ===== */
+const actions = {
+  'start-full': () => startLesson('full'),
+  'start-listen': () => startLesson('listen'),
+  set: el => { useSet(el.dataset.id); render(); },
+  hear: el => playModel(el.dataset.k, 1, false),
+  'hear-slow': el => playModel(el.dataset.k, 1, true),
+  'retry-listen': retryListen,
+  'shadow-wrong': () => { const pairs = wrongPairs(); S.mode = 'full'; beginRecording(RECORD_ORDER.filter(k => pairs.some(p => p.includes(k)))); },
+  'shadow-all': () => { S.mode = 'full'; beginRecording(RECORD_ORDER.slice()); },
+  'next-set': () => { const id = SET_ORDER[(SET_ORDER.indexOf(SET_ID) + 1) % SET_ORDER.length]; resetAll(); useSet(id); S.screen = 'start'; render(); },
+  quit: () => { resetAll(); S.screen = 'start'; render(); },
+  home: () => { resetAll(); S.screen = 'start'; render(); },
+  replay: () => playCurrentListen(false),
+  'replay-slow': () => playCurrentListen(true),
+  'next-listen': nextListen,
+  model: () => playModel(S.rec.queue[S.rec.i], 0, false),
+  'model-slow': () => playModel(S.rec.queue[S.rec.i], 0, true),
+  'rec-start': startRecording,
+  'rec-stop': stopRecording,
+  'rec-redo': () => { stopAudio(); discardDraft(); startRecording(); },
+  'draft-play': () => playUrl(S.rec.draft.url),
+  'rec-commit': commitRecording,
+  'skip-rec': () => { releaseMic(); discardDraft(); S.screen = 'result'; render(); },
+  'blind-play': () => playUrl(S.recs[S.blind.order[S.blind.i]].url),
+  'next-blind': nextBlind,
+  'rec-play': el => playUrl(S.recs[el.dataset.id].url),
+  retry: () => { const q = retryKeys(); S.round++; S.blind = { order: [], i: 0, picked: null, answers: {} }; beginRecording(q); },
+  pick: el => {
+    const k = el.dataset.k;
+    if (S.screen === 'listen') {
+      if (S.listen.picked !== null) return;
+      const it = S.listen.items[S.listen.i];
+      S.listen.picked = k; S.listen.answers.push({ key: it.key, picked: k });
+    } else if (S.screen === 'blind') S.blind.picked = k;
+    render();
+  }
+};
+app.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el && !el.disabled && actions[el.dataset.a]) actions[el.dataset.a](el);
+});
+window.addEventListener('pagehide', releaseMic);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+{
+  "kind": "feedback",
+  "coach_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "speech_text": "這一句讀了 1 次，這次機器沒有聽到明顯問題。可以換一句再練。",
+  "target": "Please say sit",
+  "feature": null,
+  "heard": "Please say sit.",
+  "demo": null,
+  "diagnosis": {
+    "status": "ok",
+    "text": "Please say sit",
+    "accent": "en-us",
+    "words": [
+      {
+        "word": "Please",
+        "phones": [
+          {
+            "p": "p",
+            "status": "ok",
+            "t": 0.16,
+            "e": 0.18
+          },
+          {
+            "p": "l",
+            "status": "ok",
+            "t": 0.22,
+            "e": 0.24
+          },
+          {
+            "p": "iː",
+            "status": "ok",
+            "t": 0.26,
+            "e": 0.28
+          },
+          {
+            "p": "z",
+            "status": "ok",
+            "t": 0.42,
+            "e": 0.44
+          }
+        ]
+      },
+      {
+        "word": "say",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.46,
+            "e": 0.48
+          },
+          {
+            "p": "eɪ",
+            "status": "ok",
+            "t": 0.56,
+            "e": 0.58
+          }
+        ]
+      },
+      {
+        "word": "sit",
+        "phones": [
+          {
+            "p": "s",
+            "status": "ok",
+            "t": 0.76,
+            "e": 0.78
+          },
+          {
+            "p": "ɪ",
+            "status": "ok",
+            "t": 0.88,
+            "e": 0.9
+          },
+          {
+            "p": "t",
+            "status": "ok",
+            "t": 1.06,
+            "e": 1.08
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "pauses": [],
+    "links": [],
+    "accents": [],
+    "unsure": [],
+    "trace": [
+      {
+        "word": "Please",
+        "word_index": 0,
+        "expected": "z",
+        "candidates": [
+          {
+            "heard": "(漏讀)",
+            "gain": 1.9,
+            "category": "consonant_missing",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "s",
+            "gain": 0.5,
+            "category": null,
+            "need": null,
+            "hinted": false,
+            "decision": "accepted"
+          }
+        ]
+      },
+      {
+        "word": "say",
+        "word_index": 1,
+        "expected": "s",
+        "candidates": [
+          {
+            "heard": "(漏讀)",
+            "gain": 1.4,
+            "category": "consonant_missing",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      },
+      {
+        "word": "sit",
+        "word_index": 2,
+        "expected": "ɪ",
+        "candidates": [
+          {
+            "heard": "ɛ",
+            "gain": 1.7,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          },
+          {
+            "heard": "eɪ",
+            "gain": 1.0,
+            "category": "vowel_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      },
+      {
+        "word": "sit",
+        "word_index": 2,
+        "expected": "t",
+        "candidates": [
+          {
+            "heard": "d",
+            "gain": 4.2,
+            "category": "consonant_other",
+            "need": 4.5,
+            "hinted": false,
+            "decision": "weak"
+          }
+        ]
+      }
+    ],
+    "clipped": {
+      "start": false,
+      "end": false
+    },
+    "accent_differences_ignored": 0,
+    "seconds": 1.22,
+    "decoded": "p l iː s eɪ s ɛ d",
+    "phoneme_error_rate": 0.33
+  },
+  "attempt": 1,
+  "focus": null,
+  "join": null,
+  "improved": null,
+  "new_sentence": false,
+  "stuck": false,
+  "unsure": null,
+  "clean": true,
+  "verdict": "clean",
+  "server_seconds": 3.45
+}
